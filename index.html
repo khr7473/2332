@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LETTER GIF MAKER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <main class="preview-wrap">
+      <div class="preview-head">
+        <div>
+          <h1>LETTER GIF MAKER</h1>
+          <p>우편 편지 컨셉 GIF 메이커</p>
+        </div>
+        <div class="preview-actions top-actions">
+          <button id="downloadPngTop" type="button">PNG 저장</button>
+          <button id="downloadGifTop" type="button" class="primary">GIF 저장</button>
+        </div>
+      </div>
+
+      <section class="canvas-card" aria-label="페어틀 미리보기">
+        <canvas id="letterCanvas" width="1280" height="960"></canvas>
+      </section>
+      <p id="statusText" class="status">준비 완료</p>
+    </main>
+
+    <aside class="panel" aria-label="편집 패널">
+      <div class="panel-title">
+        <strong>편집 패널</strong>
+        <span>보이는 그대로 저장돼요</span>
+      </div>
+
+      <details open>
+        <summary>기본 정보</summary>
+        <label>상단 제목
+          <input data-key="mainTitle" type="text" value="LETTER" maxlength="24" />
+        </label>
+        <label>페어명
+          <input data-key="pairName" type="text" value="NAME 01 × NAME 02" maxlength="36" />
+        </label>
+        <label>날짜
+          <input data-key="letterDate" type="text" value="2026.00.00" maxlength="24" />
+        </label>
+      </details>
+
+      <details open>
+        <summary>편지 내용</summary>
+        <label>To 문구
+          <input data-key="toLine" type="text" value="To. NAME 02" maxlength="42" />
+        </label>
+        <label>편지 제목
+          <input data-key="letterSubject" type="text" value="편지 제목을 입력해주세요" maxlength="48" />
+        </label>
+        <label>본문
+          <textarea data-key="bodyText" rows="7">편지 내용을 입력해주세요.</textarea>
+        </label>
+        <label>마무리 문장
+          <input data-key="closingLine" type="text" value="마무리 문장을 입력해주세요" maxlength="48" />
+        </label>
+        <label>From 문구
+          <input data-key="fromLine" type="text" value="From. NAME 01" maxlength="42" />
+        </label>
+      </details>
+
+      <details open>
+        <summary>우편 티켓</summary>
+        <div class="two-col">
+          <label>FROM 라벨
+            <input data-key="fromLabel" type="text" value="FROM" maxlength="10" />
+          </label>
+          <label>TO 라벨
+            <input data-key="toLabel" type="text" value="TO" maxlength="10" />
+          </label>
+        </div>
+        <label>발신인 이름
+          <input data-key="senderName" type="text" value="NAME 01" maxlength="32" />
+        </label>
+        <label>발신인 보조 문구
+          <input data-key="senderSub" type="text" value="sender memo" maxlength="28" />
+        </label>
+        <label>발신인 번호
+          <input data-key="senderNo" type="text" value="No. 01" maxlength="16" />
+        </label>
+        <label>수신인 이름
+          <input data-key="receiverName" type="text" value="NAME 02" maxlength="32" />
+        </label>
+        <label>수신인 보조 문구
+          <input data-key="receiverSub" type="text" value="receiver memo" maxlength="28" />
+        </label>
+        <label>수신인 번호
+          <input data-key="receiverNo" type="text" value="No. 02" maxlength="16" />
+        </label>
+      </details>
+
+      <details open>
+        <summary>이미지</summary>
+        <div class="file-row">
+          <input id="senderThumb" data-image="senderThumb" type="file" accept="image/*" />
+          <button data-pick="senderThumb" type="button">발신인 썸네일 선택</button>
+          <span data-file-status="senderThumb">이미지 없음</span>
+          <button data-clear="senderThumb" type="button" class="ghost">제거</button>
+        </div>
+        <div class="file-row">
+          <input id="receiverThumb" data-image="receiverThumb" type="file" accept="image/*" />
+          <button data-pick="receiverThumb" type="button">수신인 썸네일 선택</button>
+          <span data-file-status="receiverThumb">이미지 없음</span>
+          <button data-clear="receiverThumb" type="button" class="ghost">제거</button>
+        </div>
+        <div class="file-row">
+          <input id="sdOne" data-image="sdOne" type="file" accept="image/*" />
+          <button data-pick="sdOne" type="button">SD 1 선택</button>
+          <span data-file-status="sdOne">이미지 없음</span>
+          <button data-clear="sdOne" type="button" class="ghost">제거</button>
+        </div>
+        <div class="file-row">
+          <input id="sdTwo" data-image="sdTwo" type="file" accept="image/*" />
+          <button data-pick="sdTwo" type="button">SD 2 선택</button>
+          <span data-file-status="sdTwo">이미지 없음</span>
+          <button data-clear="sdTwo" type="button" class="ghost">제거</button>
+        </div>
+        <div class="file-row">
+          <input id="mainArt" data-image="mainArt" type="file" accept="image/*" />
+          <button data-pick="mainArt" type="button">오른쪽 큰 일러 선택</button>
+          <span data-file-status="mainArt">이미지 없음</span>
+          <button data-clear="mainArt" type="button" class="ghost">제거</button>
+        </div>
+        <label>오른쪽 그림 투명도
+          <input data-key="mainArtOpacity" type="range" min="0.45" max="1" step="0.01" value="0.82" />
+        </label>
+      </details>
+
+      <details>
+        <summary>색상</summary>
+        <div class="preset-row">
+          <button data-preset="sakura" type="button">벚꽃</button>
+          <button data-preset="strawberry" type="button">핑크</button>
+          <button data-preset="red" type="button">빨강</button>
+          <button data-preset="orange" type="button">주황</button>
+          <button data-preset="yellow" type="button">노랑</button>
+          <button data-preset="green" type="button">초록</button>
+          <button data-preset="sky" type="button">하늘</button>
+          <button data-preset="blue" type="button">파랑</button>
+          <button data-preset="navy" type="button">남색</button>
+          <button data-preset="lavender" type="button">보라</button>
+          <button data-preset="purple" type="button">진보라</button>
+          <button data-preset="cream" type="button">크림</button>
+          <button data-preset="mono" type="button">흑백</button>
+        </div>
+        <div class="color-grid">
+          <label>배경 1<input data-key="bg1" type="color" value="#fff8fb" /></label>
+          <label>배경 2<input data-key="bg2" type="color" value="#f4ebff" /></label>
+          <label>배경 종이<input data-key="backPaper" type="color" value="#fff0f5" /></label>
+          <label>편지지<input data-key="letterPaper" type="color" value="#fffdf7" /></label>
+          <label>편지 테두리<input data-key="letterBorder" type="color" value="#d984ab" /></label>
+          <label>티켓 배경<input data-key="ticketPaper" type="color" value="#fff1f5" /></label>
+          <label>티켓 테두리<input data-key="ticketBorder" type="color" value="#d984ab" /></label>
+          <label>포인트<input data-key="point" type="color" value="#ef94b7" /></label>
+          <label>서브<input data-key="subPoint" type="color" value="#d8cdf4" /></label>
+          <label>본문 글자<input data-key="textMain" type="color" value="#554b60" /></label>
+          <label>보조 글자<input data-key="textSub" type="color" value="#8c7897" /></label>
+          <label>하트<input data-key="heart" type="color" value="#f7a9c8" /></label>
+          <label>반짝이<input data-key="sparkle" type="color" value="#fff6bf" /></label>
+          <label>스탬프<input data-key="stamp" type="color" value="#d984ab" /></label>
+          <label>실 색상<input data-key="thread" type="color" value="#cc4d5b" /></label>
+        </div>
+      </details>
+
+      <details>
+        <summary>장식</summary>
+        <label class="check"><input data-key="showBackPapers" type="checkbox" checked /> 배경 편지지</label>
+        <label class="check"><input data-key="showBackTickets" type="checkbox" checked /> 배경 티켓</label>
+        <label class="check"><input data-key="showStamps" type="checkbox" checked /> 우표 / 스탬프</label>
+        <label class="check"><input data-key="showThread" type="checkbox" checked /> 실</label>
+        <label class="check"><input data-key="showHearts" type="checkbox" checked /> 하트</label>
+        <label class="check"><input data-key="showSparkles" type="checkbox" checked /> 반짝이</label>
+        <label class="check"><input data-key="showTape" type="checkbox" checked /> 마스킹테이프</label>
+      </details>
+
+      <details>
+        <summary>GIF 애니메이션</summary>
+        <label>GIF 길이(초)
+          <input data-key="gifSeconds" type="range" min="2" max="6" step="0.5" value="3" />
+        </label>
+        <label>FPS
+          <input data-key="gifFps" type="range" min="6" max="12" step="1" value="8" />
+        </label>
+        <label>SD 둥실거림(px)
+          <input data-key="floatPower" type="range" min="0" max="12" step="1" value="5" />
+        </label>
+        <label class="check"><input data-key="motionOff" type="checkbox" /> 움직임 끄기</label>
+      </details>
+
+      <details open>
+        <summary>저장 / 불러오기</summary>
+        <div class="save-grid">
+          <button id="downloadPng" type="button">PNG 저장</button>
+          <button id="downloadGif" type="button" class="primary">GIF 저장</button>
+          <button id="downloadJson" type="button">JSON 저장</button>
+          <input id="jsonInput" type="file" accept="application/json" />
+          <button id="pickJson" type="button">JSON 불러오기</button>
+          <button id="resetBtn" type="button" class="danger">초기화</button>
+        </div>
+        <p class="note">GIF 저장은 인터넷 없이 작동해요. 안정성을 위해 최대 24프레임으로 저장돼요.</p>
+      </details>
+    </aside>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
